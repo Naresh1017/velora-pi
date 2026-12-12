@@ -1,19 +1,56 @@
-venv/
+# Python
 __pycache__/
+*.py[codz]
+*$py.class
+*.so
 *.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Private environment and configuration
 .env
 .env.*
+.envrc
 instance/
+config/
+.streamlit/secrets.toml
+
+# VELORA private data
 database/
 uploads/
 logs/
 *.db
 *.sqlite
 *.sqlite3
-*_backup*
 
-# Private configuration and sessions
-config/
-app/*_backup*.py
+# Backups
+*_backup*
 app/app_before_admin_upgrade.py
 app/app_social_backup.py
+
+# Python build files
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Testing and cache
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
