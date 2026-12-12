@@ -1,0 +1,721 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | VELORA{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --gold: #b18a48;
+    --cream: #faf8f2;
+    --border: #eee8dc;
+    --muted: #918878;
+    --text: #37342d;
+}
+
+.people-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0,1fr);
+    gap: 22px;
+    padding: 15px 0 35px;
+}
+
+.people-sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px 14px;
+    height: fit-content;
+    position: sticky;
+    top: 15px;
+}
+
+.people-brand {
+    padding: 8px 12px 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.people-brand h2 {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 24px;
+}
+
+.people-brand p {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.menu-label {
+    font-size: 10px;
+    color: #a59a89;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 12px;
+}
+
+.people-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.people-nav a {
+    text-decoration: none;
+    color: #686052;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.people-nav a:hover,
+.people-nav a.active {
+    background: #f7f0e3;
+    color: #987035;
+}
+
+.people-main {
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.topbar h2 {
+    font-size: 17px;
+}
+
+.topbar p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.profile-badge {
+    background: var(--cream);
+    color: var(--gold);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.welcome-banner {
+    background: linear-gradient(115deg,#f5ead5,#fffdf8);
+    border: 1px solid #e9ddc8;
+    border-radius: 17px;
+    padding: 30px;
+    margin-bottom: 22px;
+}
+
+.welcome-banner span {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.welcome-banner h1 {
+    font-family: 'Playfair Display',serif;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.welcome-banner p {
+    color: #817665;
+    font-size: 13px;
+}
+
+.people-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    color: var(--gold);
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.portal-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 22px;
+    scroll-margin-top: 20px;
+}
+
+.portal-panel h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.portal-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.portal-table th,
+.portal-table td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.portal-table th {
+    color: var(--muted);
+}
+
+.status-label {
+    display: inline-block;
+    background: #f8f0df;
+    color: #987237;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.announcement {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.announcement h3 {
+    font-size: 15px;
+}
+
+.announcement p {
+    font-size: 13px;
+    color: #817665;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.announcement small {
+    display: block;
+    color: var(--gold);
+    margin-top: 9px;
+    font-size: 11px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 13px;
+}
+
+.service-card {
+    display: block;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fffefa;
+    text-decoration: none;
+    color: var(--text);
+    transition: .2s;
+}
+
+.service-card:hover {
+    background: #faf5e9;
+    border-color: #dfc99f;
+    transform: translateY(-2px);
+}
+
+.service-card .icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.service-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.profile-field {
+    background: var(--cream);
+    padding: 15px;
+    border-radius: 9px;
+}
+
+.profile-field span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.profile-field strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.portal-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 20px;
+}
+
+@media(max-width:850px) {
+    .people-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .people-sidebar {
+        position: static;
+    }
+
+    .people-nav {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .people-nav {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .people-stats,
+    .service-grid,
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner h1 {
+        font-size: 23px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .portal-panel {
+        overflow-x: auto;
+    }
+
+    .portal-table {
+        min-width: 480px;
+    }
+}
+</style>
+
+
+<div class="people-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="people-sidebar">
+
+        <div class="people-brand">
+            <h2>VELORA</h2>
+            <p>PEOPLE PORTAL</p>
+        </div>
+
+        <div class="menu-label">MY WORKSPACE</div>
+
+        <nav class="people-nav">
+
+            <a href="#overview" class="active">◈ Overview</a>
+            <a href="#profile">♙ My Profile</a>
+            <a href="#applications">▤ Applications</a>
+            <a href="#documents">▧ Documents</a>
+            <a href="#announcements">◉ Announcements</a>
+            <a href="#events">◇ Events</a>
+            <a href="#requests">✉ Requests</a>
+
+        </nav>
+
+        <div class="menu-label">ACCOUNT</div>
+
+        <nav class="people-nav">
+
+            <a href="#settings">⚙ Account Settings</a>
+            <a href="{{ url_for('logout') }}">↪ Logout</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="people-main">
+
+        <div class="topbar">
+
+            <div>
+                <h2>My Personal Dashboard</h2>
+                <p>VELORA / People / Overview</p>
+            </div>
+
+            <div class="profile-badge">
+                ✦ {{ user.username }}
+            </div>
+
+        </div>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview">
+
+            <div class="welcome-banner">
+
+                <span>WELCOME TO VELORA</span>
+
+                <h1>Hello, {{ user.full_name }} ✦</h1>
+
+                <p>
+                    Your personal space to manage applications,
+                    documents, events and organisation activities.
+                </p>
+
+            </div>
+
+
+            <div class="people-stats">
+
+                <div class="stat-card">
+                    <span>My Applications</span>
+                    <h2>{{ applications|length }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>My Requests</span>
+                    <h2>{{ requests|length }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Account Status</span>
+                    <h2 style="font-size:18px;">ACTIVE</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="portal-panel" id="profile">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-info">
+
+                <div class="profile-field">
+                    <span>Full Name</span>
+                    <strong>{{ user.full_name }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Username</span>
+                    <strong>{{ user.username }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Email Address</span>
+                    <strong>{{ user.email }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Mobile Number</span>
+                    <strong>{{ user.mobile }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Date of Birth</span>
+                    <strong>{{ user.date_of_birth or 'Not provided' }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Account Role</span>
+                    <strong>VELORA Member</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATIONS -->
+
+        <section class="portal-panel" id="applications">
+
+            <h2>My Applications</h2>
+
+            {% if applications %}
+
+            <table class="portal-table">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for application in applications %}
+
+                    <tr>
+                        <td>{{ application.title }}</td>
+                        <td>{{ application.application_type }}</td>
+
+                        <td>
+                            <span class="status-label">
+                                {{ application.status|replace('_',' ')|title }}
+                            </span>
+                        </td>
+
+                        <td>{{ application.created_at }}</td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p class="empty-message">
+                You haven't submitted any applications yet.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- REQUESTS -->
+
+        <section class="portal-panel" id="requests">
+
+            <h2>My Requests & Complaints</h2>
+
+            {% if requests %}
+
+            <table class="portal-table">
+
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for item in requests %}
+
+                    <tr>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.category }}</td>
+
+                        <td>
+                            <span class="status-label">
+                                {{ item.status|replace('_',' ')|title }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p class="empty-message">
+                You haven't submitted any requests yet.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section class="portal-panel" id="announcements">
+
+            <h2>Latest Announcements</h2>
+
+            {% if announcements %}
+
+                {% for announcement in announcements %}
+
+                <div class="announcement">
+
+                    <h3>{{ announcement.title }}</h3>
+
+                    <p>{{ announcement.content }}</p>
+
+                    <small>
+                        {{ announcement.created_at }}
+                    </small>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    No announcements available currently.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="portal-panel">
+
+            <h2>My Services</h2>
+
+            <div class="service-grid">
+
+                <a href="#applications" class="service-card">
+                    <div class="icon">▤</div>
+                    <h3>Applications</h3>
+                    <p>Track your submitted applications.</p>
+                </a>
+
+                <a href="#documents" class="service-card">
+                    <div class="icon">▧</div>
+                    <h3>Documents</h3>
+                    <p>Access your personal documents.</p>
+                </a>
+
+                <a href="#announcements" class="service-card">
+                    <div class="icon">◉</div>
+                    <h3>Announcements</h3>
+                    <p>Read important portal updates.</p>
+                </a>
+
+                <a href="#events" class="service-card">
+                    <div class="icon">◇</div>
+                    <h3>Events</h3>
+                    <p>View organisation events.</p>
+                </a>
+
+                <a href="#requests" class="service-card">
+                    <div class="icon">✉</div>
+                    <h3>Requests</h3>
+                    <p>Track your submitted requests.</p>
+                </a>
+
+                <a href="#settings" class="service-card">
+                    <div class="icon">⚙</div>
+                    <h3>Account Settings</h3>
+                    <p>Manage your account preferences.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS -->
+
+        <section class="portal-panel" id="documents">
+            <h2>My Documents</h2>
+            <p class="empty-message">
+                Your personal document centre will be activated
+                when document management is implemented.
+            </p>
+        </section>
+
+
+        <!-- EVENTS -->
+
+        <section class="portal-panel" id="events">
+            <h2>Upcoming Events</h2>
+            <p class="empty-message">
+                Organisation events will appear here.
+            </p>
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section class="portal-panel" id="settings">
+            <h2>Account Settings</h2>
+            <p class="empty-message">
+                Profile editing and password management
+                will be activated in the next development stage.
+            </p>
+        </section>
+
+
+        <div class="portal-footer">
+            VELORA © 2026 · People & Organisation Management Portal
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

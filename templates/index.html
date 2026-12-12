@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}VELORA | Digital Organisation Portal{% endblock %}
+
+{% block public_content %}
+
+<style>
+.hero {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 65px 45px;
+    background: linear-gradient(120deg, #fffefa, #f3ead8);
+    border: 1px solid #e9dfcd;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.hero-tag {
+    color: #a77b38;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #b58b45;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #81796d;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    background: #b58b45;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero-btn.secondary {
+    background: white;
+    color: #8c6b37;
+    border: 1px solid #e5d8c1;
+}
+
+.features {
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.features h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    border: 1px solid #eee8dc;
+    border-radius: 14px;
+}
+
+.feature-icon {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.feature p {
+    font-size: 13px;
+    color: #898276;
+    line-height: 1.7;
+}
+
+@media(max-width: 600px) {
+    .hero {
+        padding: 45px 20px;
+        margin: 15px auto;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+}
+</style>
+
+<section class="hero">
+
+    <div class="hero-tag">WELCOME TO VELORA</div>
+
+    <h1>
+        One Portal.<br>
+        <span>Everything Connected.</span>
+    </h1>
+
+    <p>
+        A unified digital platform for people and organisations.
+        Access services, manage applications, explore announcements,
+        and stay connected through one secure portal.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('register') }}" class="hero-btn">
+            CREATE ACCOUNT →
+        </a>
+
+        <a href="{{ url_for('login') }}" class="hero-btn secondary">
+            PEOPLE LOGIN
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="hero-btn secondary">
+            ADMIN LOGIN
+        </a>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Everything In One Place</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">♙</div>
+            <h3>People Management</h3>
+            <p>Secure accounts and personalised portal access.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Applications</h3>
+            <p>Submit and track applications online.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">▣</div>
+            <h3>Documents</h3>
+            <p>Access important organisational documents.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">◈</div>
+            <h3>Announcements</h3>
+            <p>Stay informed with official updates and notices.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">◷</div>
+            <h3>Events</h3>
+            <p>Discover upcoming events and activities.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚙</div>
+            <h3>Secure Administration</h3>
+            <p>Centralised platform management and account approval.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

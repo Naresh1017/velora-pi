@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | VELORA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f1e8;
+            color: #29251e;
+        }
+
+        header {
+            height: 75px;
+            background: #171613;
+            color: #d9b76e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        header a {
+            color: #e5c77e;
+            text-decoration: none;
+            margin-left: 22px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .cover {
+            height: 250px;
+            background: linear-gradient(120deg, #242018, #b18b46, #e9d5a5);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-info {
+            padding: 0 35px 30px;
+        }
+
+        .profile-picture {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            border: 6px solid white;
+            background: #e6d6b5;
+            object-fit: cover;
+            margin-top: -75px;
+            position: relative;
+        }
+
+        .name {
+            font-size: 28px;
+            margin-top: 12px;
+        }
+
+        .username {
+            color: #9b824e;
+            margin-top: 5px;
+        }
+
+        .bio {
+            margin-top: 18px;
+            line-height: 1.7;
+            color: #625d54;
+        }
+
+        .stats {
+            display: flex;
+            gap: 35px;
+            margin-top: 25px;
+        }
+
+        .stats strong {
+            display: block;
+            font-size: 21px;
+            color: #a47c32;
+        }
+
+        .stats span {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .edit-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #b18b46;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 30px;
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+        }
+
+        .section h2 {
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .edit-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded5c4;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .save-button {
+            background: #171613;
+            color: #e5c77e;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .post {
+            background: #f5efe3;
+            padding: 18px;
+            border-radius: 10px;
+            min-height: 100px;
+            overflow-wrap: anywhere;
+        }
+
+        .post small {
+            display: block;
+            color: #95815b;
+            margin-top: 12px;
+        }
+
+        .empty {
+            color: #888;
+            padding: 20px 0;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            header a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .cover {
+                height: 180px;
+            }
+
+            .profile-info {
+                padding: 0 20px 25px;
+            }
+
+            .profile-picture {
+                width: 115px;
+                height: 115px;
+                margin-top: -58px;
+            }
+
+            .posts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VELORA</div>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="cover"
+             {% if profile and profile['cover_photo'] %}
+             style="background-image:url('{{ url_for('static', filename=profile['cover_photo']) }}')"
+             {% endif %}>
+        </div>
+
+        <div class="profile-info">
+
+            <img
+                class="profile-picture"
+                src="{% if profile and profile['profile_picture'] %}{{ url_for('static', filename=profile['profile_picture']) }}{% else %}https://placehold.co/200x200/e6d6b5/5b4724?text=VELORA{% endif %}"
+                alt="Profile picture"
+            >
+
+            <h1 class="name">{{ user['full_name'] }}</h1>
+
+            <p class="username">@{{ user['username'] }}</p>
+
+            <p class="bio">
+                {% if profile and profile['bio'] %}
+                    {{ profile['bio'] }}
+                {% else %}
+                    Welcome to my VELORA world. ✨
+                {% endif %}
+            </p>
+
+            <div class="stats">
+                <div>
+                    <strong>{{ posts|length }}</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div>
+                    <strong>0</strong>
+                    <span>Followers</span>
+                </div>
+
+                <div>
+                    <strong>0</strong>
+                    <span>Following</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="section">
+
+        <h2>✦ Edit Your Profile</h2>
+
+        <form class="edit-form"
+              action="{{ url_for('edit_profile') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Profile Picture</label>
+            <input type="file" name="profile_picture" accept="image/*">
+
+            <label>Cover Photo</label>
+            <input type="file" name="cover_photo" accept="image/*">
+
+            <label>About You</label>
+            <textarea name="bio" maxlength="500"
+                      placeholder="Tell the world about yourself...">{% if profile %}{{ profile['bio'] }}{% endif %}</textarea>
+
+            <button class="save-button" type="submit">
+                SAVE PROFILE ✦
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="section">
+
+        <h2>✦ My Posts</h2>
+
+        {% if posts %}
+
+        <div class="posts-grid">
+
+            {% for post in posts %}
+
+            <div class="post">
+                {{ post['content'] }}
+
+                <small>{{ post['created_at'] }}</small>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">You haven't published any posts yet.</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

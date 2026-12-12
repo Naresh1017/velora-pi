@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | VELORA{% endblock %}
+
+{% block public_content %}
+
+<style>
+.register-container {
+    max-width: 620px;
+    margin: 20px auto;
+}
+
+.register-card {
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    border: 1px solid #eee8dc;
+    box-shadow: 0 8px 30px rgba(55,43,20,.06);
+}
+
+.register-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.register-subtitle {
+    color: #898276;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.register-button {
+    width: 100%;
+    padding: 15px;
+    background: #b58b45;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.register-button:hover {
+    background: #997239;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #898276;
+}
+
+.login-link a {
+    color: #a77b38;
+    font-weight: 700;
+}
+
+.approval-note {
+    background: #faf5e9;
+    border: 1px solid #eee1c8;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 23px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #806638;
+}
+
+@media(max-width: 550px) {
+    .register-card {
+        padding: 24px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+}
+</style>
+
+<div class="register-container">
+
+    <div class="register-card">
+
+        <h1>Create Your Account</h1>
+
+        <p class="register-subtitle">
+            Join the VELORA digital organisation portal.
+        </p>
+
+        <div class="approval-note">
+            ✦ <strong>Account Approval Required</strong><br>
+            Your registration will be reviewed by the VELORA
+            Super Admin. You can access the portal after approval.
+        </div>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name"
+                           placeholder="Enter your full name"
+                           maxlength="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" name="username"
+                           placeholder="Choose username"
+                           maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" name="mobile"
+                           placeholder="Mobile number"
+                           required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Email Address *</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth">
+                </div>
+
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" name="password"
+                           placeholder="Minimum 8 characters"
+                           minlength="8" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="register-button">
+                SUBMIT REGISTRATION →
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

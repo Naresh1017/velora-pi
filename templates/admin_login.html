@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Super Admin Login | VELORA{% endblock %}
+
+{% block public_content %}
+
+<style>
+.admin-login-container {
+    max-width: 460px;
+    margin: 45px auto;
+}
+
+.admin-login-card {
+    background: white;
+    padding: 38px;
+    border-radius: 18px;
+    border: 1px solid #e9dfcb;
+    box-shadow: 0 8px 30px rgba(55,43,20,.07);
+}
+
+.admin-login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-subtitle {
+    color: #898276;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.admin-badge {
+    display: inline-block;
+    background: #f8f0df;
+    color: #987237;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.admin-button {
+    width: 100%;
+    padding: 15px;
+    background: #a77b38;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-button:hover {
+    background: #89632e;
+}
+
+.admin-note {
+    margin-top: 22px;
+    padding: 14px;
+    background: #faf5e9;
+    color: #806638;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.admin-footer a {
+    color: #a77b38;
+    font-weight: 700;
+}
+</style>
+
+<div class="admin-login-container">
+
+    <div class="admin-login-card">
+
+        <span class="admin-badge">✦ RESTRICTED ACCESS</span>
+
+        <h1>Administrator</h1>
+
+        <p class="admin-subtitle">
+            Sign in to manage the VELORA platform.
+        </p>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Administrator Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter administrator password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <button type="submit" class="admin-button">
+                ACCESS ADMIN PANEL →
+            </button>
+
+        </form>
+
+        <div class="admin-note">
+            🔒 This area is exclusively for the authorised
+            VELORA Super Admin.
+        </div>
+
+        <div class="admin-footer">
+            <a href="{{ url_for('index') }}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

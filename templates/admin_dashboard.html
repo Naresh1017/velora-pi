@@ -1,0 +1,760 @@
+{% extends "base.html" %}
+
+{% block title %}VELORA | Super Admin Control Centre{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --gold: #b18a48;
+    --gold-light: #ead9b8;
+    --cream: #faf8f2;
+    --white: #ffffff;
+    --text: #37342d;
+    --muted: #918878;
+    --border: #eee8dc;
+    --green: #4b805c;
+    --red: #b65d51;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 22px;
+    padding: 15px 0 35px;
+}
+
+.admin-sidebar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 14px;
+    height: fit-content;
+    position: sticky;
+    top: 15px;
+}
+
+.admin-brand {
+    padding: 8px 12px 23px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+
+.admin-brand h2 {
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.admin-brand p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.sidebar-label {
+    padding: 12px;
+    color: #a59a89;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-nav a {
+    text-decoration: none;
+    color: #686052;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    transition: .2s;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: #f7f0e3;
+    color: #987035;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-topbar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.admin-topbar h2 {
+    font-size: 17px;
+}
+
+.admin-topbar p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.admin-profile {
+    background: var(--cream);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.admin-welcome {
+    background: linear-gradient(115deg, #f5ead5, #fffdf8);
+    border: 1px solid #e9ddc8;
+    border-radius: 18px;
+    padding: 29px;
+    margin-bottom: 22px;
+}
+
+.admin-welcome span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.admin-welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 10px 0;
+    color: #3d372c;
+}
+
+.admin-welcome p {
+    color: #817665;
+    font-size: 13px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 12px;
+    color: var(--gold);
+}
+
+.stat-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.admin-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 22px;
+    scroll-margin-top: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.panel-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.panel-heading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.admin-table th {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.action-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 800;
+    margin: 2px;
+}
+
+.approve-button {
+    background: #e7f3e7;
+    color: var(--green);
+}
+
+.reject-button {
+    background: #fae9e6;
+    color: var(--red);
+}
+
+.empty-state {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.module-card {
+    display: block;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    background: #fffefa;
+    transition: .2s;
+}
+
+.module-card:hover {
+    border-color: var(--gold-light);
+    background: #faf5e9;
+    transform: translateY(-2px);
+}
+
+.module-card .icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.module-card h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.module-card p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.admin-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width:900px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: static;
+    }
+
+    .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .admin-nav {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid,
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-welcome h1 {
+        font-size: 23px;
+    }
+
+    .admin-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-panel {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 650px;
+    }
+}
+</style>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <h2>VELORA</h2>
+            <p>ADMINISTRATION PORTAL</p>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="admin-nav">
+
+            <a href="#overview" class="active">
+                <span class="nav-icon">◈</span> Overview
+            </a>
+
+            <a href="#people">
+                <span class="nav-icon">♙</span> People
+            </a>
+
+            <a href="#departments">
+                <span class="nav-icon">▦</span> Departments
+            </a>
+
+            <a href="#applications">
+                <span class="nav-icon">▤</span> Applications
+            </a>
+
+            <a href="#documents">
+                <span class="nav-icon">▧</span> Documents
+            </a>
+
+            <a href="#announcements">
+                <span class="nav-icon">◉</span> Announcements
+            </a>
+
+            <a href="#events">
+                <span class="nav-icon">◇</span> Events
+            </a>
+
+            <a href="#requests">
+                <span class="nav-icon">✉</span> Requests
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SYSTEM</div>
+
+        <nav class="admin-nav">
+
+            <a href="#reports">
+                <span class="nav-icon">▥</span> Reports
+            </a>
+
+            <a href="#activity">
+                <span class="nav-icon">◷</span> Activity Logs
+            </a>
+
+            <a href="#settings">
+                <span class="nav-icon">⚙</span> Settings
+            </a>
+
+            <a href="#pi-monitor">
+                <span class="nav-icon">⌘</span> Pi Monitor
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                <span class="nav-icon">↪</span> Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-main">
+
+        <div class="admin-topbar">
+
+            <div>
+                <h2>Super Admin Control Centre</h2>
+                <p>VELORA / Administration / Overview</p>
+            </div>
+
+            <div class="admin-profile">
+                ✦ {{ user.full_name }}
+            </div>
+
+        </div>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview">
+
+            <div class="admin-welcome">
+
+                <span>WELCOME TO VELORA</span>
+
+                <h1>Good to see you, {{ user.full_name }}.</h1>
+
+                <p>
+                    Manage your people, organisation and platform
+                    operations from one centralised control centre.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <span>Total People</span>
+                    <h2>{{ stats.total_users }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <span>Pending Approvals</span>
+                    <h2>{{ stats.pending_users }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <span>Approved Accounts</span>
+                    <h2>{{ stats.approved_users }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <span>Total Applications</span>
+                    <h2>{{ stats.total_applications }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✉</div>
+                    <span>Total Requests</span>
+                    <h2>{{ stats.total_requests }}</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✦</div>
+                    <span>Platform</span>
+                    <h2 style="font-size:19px;">ACTIVE</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PEOPLE -->
+
+        <section class="admin-panel" id="people">
+
+            <div class="panel-heading">
+                <h2>People Management</h2>
+                <span>Registration approvals</span>
+            </div>
+
+            {% if pending_users %}
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for person in pending_users %}
+
+                    <tr>
+
+                        <td>{{ person.full_name }}</td>
+                        <td>{{ person.username }}</td>
+                        <td>{{ person.email }}</td>
+                        <td>{{ person.mobile }}</td>
+                        <td>{{ person.created_at }}</td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ url_for('manage_user', user_id=person.id, action='approve') }}"
+                                  style="display:inline;">
+
+                                <button class="action-button approve-button">
+                                    APPROVE
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('manage_user', user_id=person.id, action='reject') }}"
+                                  style="display:inline;">
+
+                                <button class="action-button reject-button">
+                                    REJECT
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <p class="empty-state">
+                    No pending registrations.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MANAGEMENT MODULES -->
+
+        <section class="admin-panel">
+
+            <div class="panel-heading">
+                <h2>Platform Management</h2>
+                <span>12 management areas</span>
+            </div>
+
+            <div class="module-grid">
+
+                <a href="#people" class="module-card">
+                    <div class="icon">♙</div>
+                    <h3>People Management</h3>
+                    <p>Manage registrations and people accounts.</p>
+                </a>
+
+                <a href="#departments" class="module-card">
+                    <div class="icon">▦</div>
+                    <h3>Departments</h3>
+                    <p>Manage organisation departments.</p>
+                </a>
+
+                <a href="#applications" class="module-card">
+                    <div class="icon">▤</div>
+                    <h3>Applications</h3>
+                    <p>Review applications and decisions.</p>
+                </a>
+
+                <a href="#documents" class="module-card">
+                    <div class="icon">▧</div>
+                    <h3>Documents</h3>
+                    <p>Manage portal documents.</p>
+                </a>
+
+                <a href="#announcements" class="module-card">
+                    <div class="icon">◉</div>
+                    <h3>Announcements</h3>
+                    <p>Publish important information.</p>
+                </a>
+
+                <a href="#events" class="module-card">
+                    <div class="icon">◇</div>
+                    <h3>Events</h3>
+                    <p>Create and manage events.</p>
+                </a>
+
+                <a href="#requests" class="module-card">
+                    <div class="icon">✉</div>
+                    <h3>Requests & Complaints</h3>
+                    <p>Manage incoming requests.</p>
+                </a>
+
+                <a href="#reports" class="module-card">
+                    <div class="icon">▥</div>
+                    <h3>Reports</h3>
+                    <p>Review platform statistics.</p>
+                </a>
+
+                <a href="#activity" class="module-card">
+                    <div class="icon">◷</div>
+                    <h3>Activity Logs</h3>
+                    <p>Track platform activities.</p>
+                </a>
+
+                <a href="#settings" class="module-card">
+                    <div class="icon">⚙</div>
+                    <h3>Platform Settings</h3>
+                    <p>Configure portal settings.</p>
+                </a>
+
+                <a href="#pi-monitor" class="module-card">
+                    <div class="icon">⌘</div>
+                    <h3>Raspberry Pi Monitor</h3>
+                    <p>Monitor server performance.</p>
+                </a>
+
+                <a href="#overview" class="module-card">
+                    <div class="icon">◈</div>
+                    <h3>Overview</h3>
+                    <p>Return to the main dashboard.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE PLACEHOLDERS -->
+
+        <section class="admin-panel" id="departments">
+            <h2>Departments</h2>
+            <p class="empty-state">
+                Department management will be activated in the next development stage.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="applications">
+            <h2>Applications</h2>
+            <p class="empty-state">
+                Application review and processing will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="documents">
+            <h2>Documents</h2>
+            <p class="empty-state">
+                Document upload and management will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="announcements">
+            <h2>Announcements</h2>
+            <p class="empty-state">
+                Announcement publishing will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="events">
+            <h2>Events</h2>
+            <p class="empty-state">
+                Event management will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="requests">
+            <h2>Requests & Complaints</h2>
+            <p class="empty-state">
+                Request processing will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="reports">
+            <h2>Reports</h2>
+            <p class="empty-state">
+                Reports will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="activity">
+            <h2>Activity Logs</h2>
+            <p class="empty-state">
+                Activity tracking will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="settings">
+            <h2>Platform Settings</h2>
+            <p class="empty-state">
+                Platform configuration will be activated next.
+            </p>
+        </section>
+
+        <section class="admin-panel" id="pi-monitor">
+            <h2>Raspberry Pi Monitoring</h2>
+            <p class="empty-state">
+                CPU, memory, storage and temperature monitoring will be activated next.
+            </p>
+        </section>
+
+
+        <div class="admin-footer">
+            VELORA © 2026 · People & Organisation Management Portal
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

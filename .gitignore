@@ -1,0 +1,19 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+instance/
+database/
+uploads/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*_backup*
+
+# Private configuration and sessions
+config/
+app/*_backup*.py
+app/app_before_admin_upgrade.py
+app/app_social_backup.py
